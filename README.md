@@ -1,3 +1,55 @@
+# Iris Flower Classification with Azure Machine Learning
+ 
+A small machine learning project that predicts the species of an Iris flower from its measurements. The same training script runs on a laptop or as a job in Azure Machine Learning.
+ 
+![Python](https://img.shields.io/badge/Python-3.10-blue)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.5.2-orange)
+![MLflow](https://img.shields.io/badge/MLflow-2.15.1-blue)
+ 
+## Overview
+ 
+| | |
+|---|---|
+| **Problem** | Multi-class classification |
+| **Input** | Sepal length, sepal width, petal length and petal width (cm) |
+| **Output** | `setosa`, `versicolor` or `virginica` |
+| **Dataset** | Iris, included with scikit-learn (150 flowers, 50 per species) |
+| **Model** | Logistic Regression with standardised features |
+| **Tracking** | MLflow |
+ 
+## How it works
+ 
+```mermaid
+flowchart LR
+    A[Iris dataset] --> B[80/20 split]
+    B --> C[Scale and train]
+    C --> D[Evaluate]
+    D --> E[Save model]
+    E --> F[Classify flowers.csv]
+```
+ 
+## Project structure
+ 
+```text
+iris-azure-ml/
+├── train.py            # Trains, evaluates and saves the model
+├── requirements.txt    # Python packages for running locally
+├── conda.yml           # Environment for the Azure ML job
+├── train-job.yml       # Azure ML job definition
+├── flowers.csv         # Sample flowers to classify
+├── request.json        # Sample request for a deployed endpoint
+├── .gitignore          # Files Git should not track
+└── README.md
+```
+ 
+## Run locally
+ 
+You need Python 3.10 and Git.
+ 
+**1. Clone the repository**
+ 
+```bash
+git clone https://github.com/<your-username>/iris-azure-ml.git
 cd iris-azure-ml
 ```
  
